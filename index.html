@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railroad Safety Incidents</title>
+    <meta name="description" content="Search FRA railroad accident data by railroad company or find incidents near any address. 224,000+ derailments, collisions, and hazmat releases since 1975.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e8;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+        .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .subtitle a { color: #6688cc; text-decoration: none; }
+        .subtitle a:hover { text-decoration: underline; }
+        .stats-bar {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.2rem;
+            background: #12121a;
+            border-radius: 8px;
+            border: 1px solid #1e1e2e;
+        }
+        .stat { text-align: center; }
+        .stat-value { font-size: 1.3rem; font-weight: 700; color: #cc7744; }
+        .stat-label { font-size: 0.75rem; color: #666; text-transform: uppercase; letter-spacing: 0.03em; }
+
+        /* Mode tabs */
+        .mode-tabs {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }
+        .mode-tab {
+            padding: 0.5rem 1.2rem;
+            background: #12121a;
+            border: 1px solid #2a2a3a;
+            border-radius: 6px;
+            color: #888;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.15s;
+        }
+        .mode-tab.active { background: #1a1a2e; border-color: #cc7744; color: #e0e0e8; }
+        .mode-tab:hover { border-color: #555; }
+
+        /* Search */
+        .search-section { margin-bottom: 1.5rem; }
+        .search-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .search-input {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            background: #12121a;
+            border: 1px solid #2a2a3a;
+            border-radius: 6px;
+            color: #e0e0e8;
+            font-size: 0.95rem;
+        }
+        .search-input:focus { outline: none; border-color: #cc7744; }
+        .search-input::placeholder { color: #555; }
+        .search-btn {
+            padding: 0.7rem 1.2rem;
+            background: #cc7744;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .search-btn:hover { background: #dd8855; }
+        .search-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .radius-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+        .radius-select {
+            padding: 0.3rem 0.5rem;
+            background: #12121a;
+            border: 1px solid #2a2a3a;
+            border-radius: 4px;
+            color: #e0e0e8;
+            font-size: 0.85rem;
+        }
+
+        /* Results */
+        .results {
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .result-item {
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid #1a1a28;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+        .result-item:hover { background: #16162a; }
+        .result-item:last-child { border-bottom: none; }
+        .result-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+        .result-meta {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        .result-meta span { margin-right: 1rem; }
+        .result-meta .deaths { color: #cc4444; }
+        .result-meta .injuries { color: #cc8844; }
+        .result-meta .hazmat { color: #aa44cc; }
+        .result-meta .derailments { color: #cc7744; }
+        .result-count {
+            font-size: 0.8rem;
+            color: #666;
+            padding: 0.6rem 1.2rem;
+            border-top: 1px solid #1a1a28;
+        }
+
+        /* Detail panel */
+        .detail-panel {
+            display: none;
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .detail-panel.visible { display: block; }
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .detail-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .detail-close {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 0.3rem;
+        }
+        .detail-close:hover { color: #fff; }
+        .detail-stats {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+            padding: 0.8rem 1rem;
+            background: #0e0e16;
+            border-radius: 6px;
+        }
+        .detail-stat-value { font-weight: 700; font-size: 1.1rem; }
+        .detail-stat-label { font-size: 0.7rem; color: #666; text-transform: uppercase; }
+
+        /* Chart */
+        .chart-container {
+            margin-bottom: 1.2rem;
+        }
+        .chart-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #aaa;
+            margin-bottom: 0.5rem;
+        }
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 120px;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        .bar-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            justify-content: flex-end;
+        }
+        .bar {
+            width: 100%;
+            max-width: 20px;
+            background: #cc7744;
+            border-radius: 2px 2px 0 0;
+            min-height: 1px;
+            position: relative;
+        }
+        .bar:hover { background: #dd8855; }
+        .bar-label {
+            font-size: 0.6rem;
+            color: #555;
+            margin-top: 3px;
+            transform: rotate(-45deg);
+            white-space: nowrap;
+        }
+        .bar-tooltip {
+            display: none;
+            position: absolute;
+            bottom: calc(100% + 5px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #222;
+            color: #eee;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        .bar:hover .bar-tooltip { display: block; }
+
+        /* Breakdown bars */
+        .breakdown { margin-bottom: 1rem; }
+        .breakdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+        }
+        .breakdown-label {
+            flex: 0 0 220px;
+            color: #bbb;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .breakdown-bar-bg {
+            flex: 1;
+            height: 16px;
+            background: #0e0e16;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .breakdown-bar-fill {
+            height: 100%;
+            background: #cc7744;
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+        .breakdown-value {
+            flex: 0 0 60px;
+            text-align: right;
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        /* Proximity results */
+        .prox-result {
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid #1a1a28;
+        }
+        .prox-result:last-child { border-bottom: none; }
+        .prox-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.2rem;
+        }
+        .prox-type { font-weight: 600; font-size: 0.9rem; }
+        .prox-distance { font-size: 0.8rem; color: #cc7744; }
+        .prox-rr { font-size: 0.85rem; color: #bbb; }
+        .prox-details {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 0.2rem;
+        }
+        .prox-details span { margin-right: 0.8rem; }
+        .prox-narrative {
+            font-size: 0.78rem;
+            color: #666;
+            margin-top: 0.3rem;
+            font-style: italic;
+            line-height: 1.3;
+        }
+        .prox-summary {
+            padding: 0.8rem 1.2rem;
+            background: #0e0e16;
+            border-bottom: 1px solid #1a1a28;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        .prox-summary strong { color: #cc7744; }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #333;
+            border-top-color: #cc7744;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #555;
+        }
+
+        .disclaimer {
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 1.5rem;
+            line-height: 1.4;
+            padding: 0.8rem 1rem;
+            background: #0e0e14;
+            border-radius: 6px;
+        }
+
+        /* States grid for proximity overview */
+        .state-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+        .state-card {
+            background: #16162a;
+            border: 1px solid #1e1e2e;
+            border-radius: 4px;
+            padding: 0.4rem 0.6rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+        .state-card:hover { border-color: #cc7744; }
+        .state-name { font-size: 0.75rem; font-weight: 600; color: #bbb; }
+        .state-count { font-size: 0.7rem; color: #888; }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem 0.5rem; }
+            h1 { font-size: 1.4rem; }
+            .stats-bar { gap: 1rem; }
+            .breakdown-label { flex: 0 0 140px; font-size: 0.78rem; }
+            .mode-tabs { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Railroad Safety Incidents</h1>
+        <p class="subtitle">FRA accident data since 1975 &mdash; <a href="https://data.transportation.gov/Railroads/Rail-Equipment-Accident-Incident-Data/85tf-25kj" target="_blank">Source: FRA Form 54</a></p>
+
+        <div class="stats-bar" id="stats-bar">
+            <div class="stat"><div class="stat-value" id="stat-total">--</div><div class="stat-label">Incidents</div></div>
+            <div class="stat"><div class="stat-value" id="stat-killed">--</div><div class="stat-label">Deaths</div></div>
+            <div class="stat"><div class="stat-value" id="stat-injured">--</div><div class="stat-label">Injuries</div></div>
+            <div class="stat"><div class="stat-value" id="stat-hazmat">--</div><div class="stat-label">Hazmat Releases</div></div>
+            <div class="stat"><div class="stat-value" id="stat-railroads">--</div><div class="stat-label">Railroads</div></div>
+        </div>
+
+        <div class="mode-tabs">
+            <div class="mode-tab active" data-mode="railroad" onclick="switchMode('railroad')">Search by Railroad</div>
+            <div class="mode-tab" data-mode="nearby" onclick="switchMode('nearby')">Incidents Near Me</div>
+        </div>
+
+        <!-- Railroad search mode -->
+        <div id="mode-railroad" class="search-section">
+            <div class="search-row">
+                <input type="text" class="search-input" id="rr-search" placeholder="Search railroad companies (e.g., Union Pacific, BNSF, CSX)..." autocomplete="off">
+            </div>
+        </div>
+
+        <!-- Proximity search mode -->
+        <div id="mode-nearby" class="search-section" style="display:none">
+            <div class="search-row">
+                <input type="text" class="search-input" id="addr-search" placeholder="Enter an address, city, or zip code..." autocomplete="off">
+                <button class="search-btn" id="addr-btn" onclick="searchNearby()">Search</button>
+            </div>
+            <div class="radius-row">
+                <label for="radius-select">Radius:</label>
+                <select class="radius-select" id="radius-select">
+                    <option value="5">5 miles</option>
+                    <option value="10" selected>10 miles</option>
+                    <option value="25">25 miles</option>
+                    <option value="50">50 miles</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="detail-panel" id="detail-panel">
+            <div class="detail-header">
+                <div class="detail-title" id="detail-title"></div>
+                <button class="detail-close" onclick="closeDetail()">&times;</button>
+            </div>
+            <div id="detail-content"></div>
+        </div>
+
+        <div id="results"></div>
+
+        <div class="disclaimer">
+            <strong>About this data:</strong> The FRA requires railroads to report equipment accidents/incidents causing reportable damage.
+            This includes derailments, collisions, hazmat releases, and other events. Data goes back to ~1975; geocoding
+            is available for 2017-present. Not all incidents cause harm — most are property damage only. This tool is for
+            awareness and research, not safety decisions.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <p class="quest-board-feedback" style="margin:1.25rem auto;max-width:720px;padding:0 1rem;text-align:center;font-size:0.85rem;color:#888;">Have feedback or a related data lead? <a href="https://greattombproductions.github.io/quest-board/?project=railroad-safety#suggest" target="_blank" rel="noopener">Suggest it on the Quest Board</a>.</p>
+</body>
+</html>

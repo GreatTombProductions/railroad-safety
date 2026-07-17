@@ -1,0 +1,555 @@
+{
+  "total_incidents": 224299,
+  "total_killed": 4359,
+  "total_injured": 47269,
+  "total_hazmat_incidents": 2129,
+  "total_railroads_indexed": 1024,
+  "total_railroads_detailed": 200,
+  "proximity_records": 23163,
+  "proximity_years": "2017-present",
+  "accident_types": [
+    {
+      "type": "Derailment",
+      "count": 143527
+    },
+    {
+      "type": "Side collision",
+      "count": 21959
+    },
+    {
+      "type": "Other impacts",
+      "count": 21851
+    },
+    {
+      "type": "Hwy-rail crossing",
+      "count": 11865
+    },
+    {
+      "type": "Other (describe in narrative)",
+      "count": 4943
+    },
+    {
+      "type": "Rear end collision",
+      "count": 4823
+    },
+    {
+      "type": "Raking collision",
+      "count": 4473
+    },
+    {
+      "type": "Obstruction",
+      "count": 4393
+    },
+    {
+      "type": "Fire/violent rupture",
+      "count": 3184
+    },
+    {
+      "type": "Head on collision",
+      "count": 2356
+    },
+    {
+      "type": "Broken train collision",
+      "count": 747
+    },
+    {
+      "type": "RR grade crossing",
+      "count": 91
+    },
+    {
+      "type": "Explosion-detonation",
+      "count": 87
+    }
+  ],
+  "yearly_trends": [
+    {
+      "year": "1975",
+      "total": 9493,
+      "killed": 110,
+      "injured": 2149,
+      "damage": 214555041
+    },
+    {
+      "year": "1976",
+      "total": 12446,
+      "killed": 194,
+      "injured": 1940,
+      "damage": 279912489
+    },
+    {
+      "year": "1977",
+      "total": 12685,
+      "killed": 132,
+      "injured": 1458,
+      "damage": 356912506
+    },
+    {
+      "year": "1978",
+      "total": 13729,
+      "killed": 165,
+      "injured": 3149,
+      "damage": 367015965
+    },
+    {
+      "year": "1979",
+      "total": 12061,
+      "killed": 133,
+      "injured": 2461,
+      "damage": 390027817
+    },
+    {
+      "year": "1980",
+      "total": 10489,
+      "killed": 123,
+      "injured": 1444,
+      "damage": 347540739
+    },
+    {
+      "year": "1981",
+      "total": 7086,
+      "killed": 73,
+      "injured": 837,
+      "damage": 289455332
+    },
+    {
+      "year": "1982",
+      "total": 5709,
+      "killed": 68,
+      "injured": 716,
+      "damage": 281407194
+    },
+    {
+      "year": "1983",
+      "total": 4808,
+      "killed": 76,
+      "injured": 753,
+      "damage": 264773651
+    },
+    {
+      "year": "1984",
+      "total": 4790,
+      "killed": 94,
+      "injured": 1815,
+      "damage": 308507513
+    },
+    {
+      "year": "1985",
+      "total": 4198,
+      "killed": 69,
+      "injured": 1061,
+      "damage": 230253298
+    },
+    {
+      "year": "1986",
+      "total": 3409,
+      "killed": 71,
+      "injured": 1396,
+      "damage": 204244852
+    },
+    {
+      "year": "1987",
+      "total": 3214,
+      "killed": 102,
+      "injured": 1012,
+      "damage": 225950955
+    },
+    {
+      "year": "1988",
+      "total": 3729,
+      "killed": 97,
+      "injured": 902,
+      "damage": 238520860
+    },
+    {
+      "year": "1989",
+      "total": 3738,
+      "killed": 120,
+      "injured": 912,
+      "damage": 265191583
+    },
+    {
+      "year": "1990",
+      "total": 3717,
+      "killed": 86,
+      "injured": 1012,
+      "damage": 275719559
+    },
+    {
+      "year": "1991",
+      "total": 3478,
+      "killed": 70,
+      "injured": 687,
+      "damage": 289322576
+    },
+    {
+      "year": "1992",
+      "total": 3128,
+      "killed": 43,
+      "injured": 607,
+      "damage": 160462774
+    },
+    {
+      "year": "1993",
+      "total": 3439,
+      "killed": 209,
+      "injured": 828,
+      "damage": 262706530
+    },
+    {
+      "year": "1994",
+      "total": 3313,
+      "killed": 65,
+      "injured": 681,
+      "damage": 240964137
+    },
+    {
+      "year": "1995",
+      "total": 3226,
+      "killed": 62,
+      "injured": 735,
+      "damage": 259985962
+    },
+    {
+      "year": "1996",
+      "total": 3183,
+      "killed": 92,
+      "injured": 660,
+      "damage": 303830210
+    },
+    {
+      "year": "1997",
+      "total": 3076,
+      "killed": 68,
+      "injured": 537,
+      "damage": 292481488
+    },
+    {
+      "year": "1998",
+      "total": 3296,
+      "killed": 57,
+      "injured": 424,
+      "damage": 307056730
+    },
+    {
+      "year": "1999",
+      "total": 3550,
+      "killed": 85,
+      "injured": 508,
+      "damage": 340545633
+    },
+    {
+      "year": "2000",
+      "total": 3867,
+      "killed": 83,
+      "injured": 668,
+      "damage": 345962570
+    },
+    {
+      "year": "2001",
+      "total": 3983,
+      "killed": 87,
+      "injured": 741,
+      "damage": 431846749
+    },
+    {
+      "year": "2002",
+      "total": 3592,
+      "killed": 84,
+      "injured": 1044,
+      "damage": 346861357
+    },
+    {
+      "year": "2003",
+      "total": 3981,
+      "killed": 64,
+      "injured": 592,
+      "damage": 388148708
+    },
+    {
+      "year": "2004",
+      "total": 4503,
+      "killed": 93,
+      "injured": 824,
+      "damage": 434353948
+    },
+    {
+      "year": "2005",
+      "total": 4490,
+      "killed": 142,
+      "injured": 1741,
+      "damage": 493266852
+    },
+    {
+      "year": "2006",
+      "total": 4140,
+      "killed": 89,
+      "injured": 688,
+      "damage": 423476235
+    },
+    {
+      "year": "2007",
+      "total": 3734,
+      "killed": 114,
+      "injured": 887,
+      "damage": 422386127
+    },
+    {
+      "year": "2008",
+      "total": 3380,
+      "killed": 89,
+      "injured": 922,
+      "damage": 410234036
+    },
+    {
+      "year": "2009",
+      "total": 2622,
+      "killed": 55,
+      "injured": 445,
+      "damage": 291411491
+    },
+    {
+      "year": "2010",
+      "total": 2654,
+      "killed": 46,
+      "injured": 496,
+      "damage": 324547547
+    },
+    {
+      "year": "2011",
+      "total": 2779,
+      "killed": 59,
+      "injured": 950,
+      "damage": 337966194
+    },
+    {
+      "year": "2012",
+      "total": 2436,
+      "killed": 67,
+      "injured": 962,
+      "damage": 325196313
+    },
+    {
+      "year": "2013",
+      "total": 2542,
+      "killed": 66,
+      "injured": 866,
+      "damage": 494698971
+    },
+    {
+      "year": "2014",
+      "total": 2522,
+      "killed": 43,
+      "injured": 421,
+      "damage": 373369934
+    },
+    {
+      "year": "2015",
+      "total": 2611,
+      "killed": 66,
+      "injured": 1423,
+      "damage": 479194067
+    },
+    {
+      "year": "2016",
+      "total": 2310,
+      "killed": 72,
+      "injured": 867,
+      "damage": 343931884
+    },
+    {
+      "year": "2017",
+      "total": 2422,
+      "killed": 56,
+      "injured": 761,
+      "damage": 365631384
+    },
+    {
+      "year": "2018",
+      "total": 2704,
+      "killed": 72,
+      "injured": 645,
+      "damage": 402843985
+    },
+    {
+      "year": "2019",
+      "total": 2762,
+      "killed": 88,
+      "injured": 394,
+      "damage": 423040079
+    },
+    {
+      "year": "2020",
+      "total": 2320,
+      "killed": 47,
+      "injured": 285,
+      "damage": 388756346
+    },
+    {
+      "year": "2021",
+      "total": 2373,
+      "killed": 59,
+      "injured": 433,
+      "damage": 393755142
+    },
+    {
+      "year": "2022",
+      "total": 2690,
+      "killed": 83,
+      "injured": 521,
+      "damage": 387098215
+    },
+    {
+      "year": "2023",
+      "total": 2792,
+      "killed": 44,
+      "injured": 389,
+      "damage": 434788793
+    },
+    {
+      "year": "2024",
+      "total": 2531,
+      "killed": 56,
+      "injured": 327,
+      "damage": 426337593
+    },
+    {
+      "year": "2025",
+      "total": 2260,
+      "killed": 67,
+      "injured": 265,
+      "damage": 479508356
+    },
+    {
+      "year": "2026",
+      "total": 309,
+      "killed": 4,
+      "injured": 28,
+      "damage": 62168980
+    }
+  ],
+  "top_railroads": [
+    {
+      "name": "Union Pacific Railroad Company",
+      "total": 32899,
+      "killed": 586,
+      "injured": 4156
+    },
+    {
+      "name": "BNSF Railway Company",
+      "total": 16979,
+      "killed": 328,
+      "injured": 2446
+    },
+    {
+      "name": "CSX Transportation",
+      "total": 14563,
+      "killed": 345,
+      "injured": 3160
+    },
+    {
+      "name": "Burlington Northern Railroad Company",
+      "total": 13414,
+      "killed": 214,
+      "injured": 1912
+    },
+    {
+      "name": "Conrail",
+      "total": 12897,
+      "killed": 165,
+      "injured": 3107
+    },
+    {
+      "name": "Norfolk Southern Railway Company",
+      "total": 9676,
+      "killed": 138,
+      "injured": 1660
+    },
+    {
+      "name": "Southern Pacific Transportation Company",
+      "total": 8957,
+      "killed": 194,
+      "injured": 1406
+    },
+    {
+      "name": "Chicago And North Western Railway Company",
+      "total": 7760,
+      "killed": 29,
+      "injured": 419
+    },
+    {
+      "name": "Amtrak (National Railroad Passenger Corporation)",
+      "total": 5813,
+      "killed": 774,
+      "injured": 9037
+    },
+    {
+      "name": "Atchison, Topeka & Santa Fe Railway Company",
+      "total": 5434,
+      "killed": 143,
+      "injured": 754
+    },
+    {
+      "name": "Illinois Central Gulf Railroad Company",
+      "total": 4349,
+      "killed": 56,
+      "injured": 1981
+    },
+    {
+      "name": "Louisville And Nashville Railroad Company",
+      "total": 4154,
+      "killed": 54,
+      "injured": 364
+    },
+    {
+      "name": "Chicago, Milwaukee, St. Paul & Pacific Railroad",
+      "total": 4145,
+      "killed": 21,
+      "injured": 280
+    },
+    {
+      "name": "Kansas City Southern Railway Company",
+      "total": 3495,
+      "killed": 43,
+      "injured": 375
+    },
+    {
+      "name": "SOO Line Railroad Company",
+      "total": 3485,
+      "killed": 27,
+      "injured": 363
+    },
+    {
+      "name": "Seaboard Coast Line Railroad",
+      "total": 3345,
+      "killed": 54,
+      "injured": 524
+    },
+    {
+      "name": "Norfolk & Western Railway Company",
+      "total": 3211,
+      "killed": 69,
+      "injured": 717
+    },
+    {
+      "name": "Missouri Pacific Railroad Company",
+      "total": 3045,
+      "killed": 42,
+      "injured": 469
+    },
+    {
+      "name": "Chicago, Rock Island And Pacific Railroad",
+      "total": 2987,
+      "killed": 10,
+      "injured": 77
+    },
+    {
+      "name": "Baltimore And Ohio Railroad Company",
+      "total": 2984,
+      "killed": 16,
+      "injured": 299
+    }
+  ],
+  "data_source": "FRA Rail Equipment Accident/Incident Data (Form 54)",
+  "api_url": "https://data.transportation.gov/Railroads/Rail-Equipment-Accident-Incident-Data/85tf-25kj",
+  "generated": "2026-05-27"
+}
